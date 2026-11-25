@@ -1,121 +1,430 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FlipPlay - Modern Web</title>
-  <link href="./output.css" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <title>FlipPlay - Nonton &amp; Baca dalam Satu Aplikasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="main.css" />
 </head>
-<body class="bg-gray-50 text-gray-800">
+<body>
 
-  <!-- NAVBAR -->
-  <header class="bg-pink-400 text-white px-6 py-4 sticky top-0 shadow-md z-50">
-    <nav class="flex justify-between items-center max-w-6xl mx-auto">
-      <h1 class="font-bold text-lg">MyWebsite</h1>
-      <ul class="flex gap-6 text-sm">
-        <li class="cursor-pointer hover:underline">Home</li>
-        <li class="cursor-pointer hover:underline">About</li>
-        <li class="cursor-pointer hover:underline">Contact</li>
+  <!-- ========== 1. NAVBAR ========== -->
+  <header class="site-header" id="siteHeader">
+    <nav class="shell nav" aria-label="Navigasi utama">
+      <a href="#beranda" class="brand" aria-label="FlipPlay - beranda">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span>Flip<em>Play</em></span>
+        
+      </a>
+
+      <button
+        id="menuButton"
+        type="button"
+        class="nav-toggle"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="mainMenu"
+      >
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+
+      <!-- Menu Navigasi -->
+      <ul id="mainMenu" class="nav-list hidden">
+        <li><a href="#beranda" class="nav-link">Beranda</a></li>
+        <li>
+          <a href="#vibe-grid" class="nav-link is-active">
+            <span class="dot" aria-hidden="true"></span>The Vibe Grid
+          </a>
+        </li>
+        <li><a href="#katalog" class="nav-link">Katalog</a></li>
+        <li><a href="#kontak" class="nav-link">Kontak</a></li>
       </ul>
     </nav>
   </header>
 
-  <!-- HERO SECTION -->
-  <section class="text-center py-20 px-6 bg-gradient-to-b from-primary-light to-gray-50">
-    <h1 class="text-4xl md:text-5xl font-bold mb-4 text-primary-dark">
-      Learn Tailwind CSS
-    </h1>
-    <p class="text-gray-600 mb-6">
-      Create a website easily
-    </p>
-    <button class="bg-primary text-white px-5 py-2 rounded hover:bg-primary-dark transition">
-      Start now
-    </button>
-  </section>
+  <main>
+    <!-- ========== 2. HERO SECTION ========== -->
+    <section id="beranda" class="section hero">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <span class="hero-badge">
+            <span class="pulse" aria-hidden="true"></span>
+            Data dari Kitsu Public API
+          </span>
 
-  <!-- ABOUT SECTION -->
-  <section class="px-6 py-10 max-w-6xl mx-auto">
-    <h2 class="text-2xl font-bold text-center mb-4 text-primary-dark">
-      About Us
-    </h2>
-    <p class="text-gray-600 text-center leading-relaxed max-w-2xl mx-auto">
-      We provide modern web learning using Tailwind CSS.
-    </p>
-  </section>
+          <h1 class="hero-title">
+            <span class="line">Tonton dan Baca</span>
+            <span class="line">dalam <em>Satu</em> Aplikasi</span>
+          </h1>
 
-  <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-6 py-10 max-w-6xl mx-auto">
+          <p class="hero-desc">
+            Anime, drama, manga, dan light novel ada di FlipPlay. Terhubung langsung dengan Jikan Public API untuk menemukan koleksi media favorit berdasarkan suasana hati Anda.
+          </p>
 
-    <!-- Card 1 -->
-    <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition">
-      <img
-        src="https://th.bing.com/th/id/OIP.1N2qZOAsGCEvKXF42q3F5AHaE9?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3"
-        alt="HTML"
-        class="w-full h-40 object-cover"
-      >
-      <div class="p-6">
-        <h3 class="font-bold text-lg mb-2 text-primary">02</h3>
-        <p class="text-gray-600 text-sm leading-relaxed">
-          kaesang
-        </p>
+          <div class="hero-actions">
+            <a href="#vibe-grid" class="btn btn--primary">
+              Jelajahi Vibe Grid
+              <svg class="btn-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <a href="#katalog" class="btn btn--ghost">Lihat Katalog</a>
+          </div>
+
+          <ul class="hero-meta" aria-label="Jenis media">
+            <li>Anime</li>
+            <li>Drama</li>
+            <li>Manga</li>
+            <li>Light Novel</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-frame">
+            
+
+            <div class="hero-frame-col">
+              <figure class="hero-shot hero-shot--tall">
+                <img src="https://i.pinimg.com/1200x/37/5d/90/375d904004c991112ab96a6a6404e688.jpg" alt="" />
+                <figcaption>Anime</figcaption>
+              </figure>
+              <figure class="hero-shot hero-shot--short">
+                <img src="https://i.pinimg.com/736x/f4/35/a1/f435a18bc5f401f7e4854f5323ce9bbb.jpg" alt="" />
+                <figcaption>Manga</figcaption>
+              </figure>
+            </div>
+
+            <div class="hero-frame-col">
+              <figure class="hero-shot hero-shot--short">
+                <img src="https://i.pinimg.com/736x/76/4d/c1/764dc1d1189cc2b232ae7009089cc31a.jpg" alt="" />
+                <figcaption>Drama</figcaption>
+              </figure>
+              <figure class="hero-shot hero-shot--tall">
+                <img src="https://i.pinimg.com/736x/01/35/5f/01355fd6492b39e5e650adfa12f09dec.jpg" alt="" />
+                <figcaption>Light Novel</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Card 2 -->
-    <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition">
-      <img 
-        src="https://1.bp.blogspot.com/-b6opCz_-GtQ/VHlR_JeT2uI/AAAAAAAABQg/8nQ5F43xA5k/s1600/presiden_jokowi.jpg"
-        alt="Tailwind CSS"
-        class="w-full h-40 object-cover"
-      >
-      <div class="p-6">
-        <h3 class="font-bold text-lg mb-2 text-primary">01</h3>
-        <p class="text-gray-600 text-sm leading-relaxed">
-          jokowi
-        </p>
+    <!-- ========== 3. THE VIBE GRID SECTION ========== -->
+    <section id="vibe-grid" class="section vibe-section">
+      <div class="shell">
+        <div class="section-head vibe-head">
+          <div>
+            <span class="eyebrow">Cari berdasarkan suasana hati</span>
+            <h2 class="section-title">The Vibe <em>Grid</em></h2>
+          </div>
+          <p class="section-note">
+            Temukan anime favorit berdasarkan aura suasana hati dan pencarian judul secara real-time.
+          </p>
+        </div>
+
+        <div class="toolbar">
+          <!-- Unified Search -->
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path stroke-linecap="round" d="M16.5 16.5 21 21" />
+            </svg>
+            <label for="search-input" class="sr-only">Cari judul anime</label>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Cari judul anime..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="filter-row" id="aura-container">
+            <span class="filter-label">Aura</span>
+            <button data-aura="All" class="aura-btn is-active">
+              <span class="aura-dot" aria-hidden="true"></span>Semua Vibe
+            </button>
+            <button data-aura="High Energy" class="aura-btn">
+              <span class="aura-dot" aria-hidden="true"></span>High Energy
+            </button>
+            <button data-aura="Melancholy" class="aura-btn">
+              <span class="aura-dot" aria-hidden="true"></span>Melancholy
+            </button>
+            <button data-aura="Binge Mode" class="aura-btn">
+              <span class="aura-dot" aria-hidden="true"></span>Binge Mode
+            </button>
+          </div>
+        </div>
+
+        <div class="results-meta">
+          <span>Kitsu API</span>
+          <span class="line" aria-hidden="true"></span>
+          <span>20 judul teratas</span>
+        </div>
+
+        <div id="loading-state" class="state-loading">
+          <p class="loading-caption">
+            <span class="spinner" aria-hidden="true"></span>
+            Memuat data dari Kitsu API...
+          </p>
+          <div class="skeleton-grid" aria-hidden="true">
+            <div class="skeleton-card">
+              <div class="skeleton-poster"></div>
+              <div class="skeleton-lines"><i></i><i></i><i></i></div>
+            </div>
+            <div class="skeleton-card">
+              <div class="skeleton-poster"></div>
+              <div class="skeleton-lines"><i></i><i></i><i></i></div>
+            </div>
+            <div class="skeleton-card">
+              <div class="skeleton-poster"></div>
+              <div class="skeleton-lines"><i></i><i></i><i></i></div>
+            </div>
+            <div class="skeleton-card">
+              <div class="skeleton-poster"></div>
+              <div class="skeleton-lines"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="error-state" class="state-panel state-panel--error hidden" role="alert">
+          <p class="state-title">Gagal Mengambil Data</p>
+          <p id="error-message" class="state-text">Terjadi kesalahan saat menghubungkan ke server API.</p>
+          <button id="retry-btn" type="button" class="btn">Coba Lagi</button>
+        </div>
+
+        <div id="media-grid" class="media-grid"></div>
+
+        <div id="empty-state" class="state-panel state-panel--empty hidden">
+          <p class="state-title">Media tidak ditemukan</p>
+          <p class="state-text">Coba kata kunci lain atau ubah filter Aura.</p>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Card 3 -->
-    <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition">
-      <img
-        src="https://tse1.mm.bing.net/th/id/OIP.ONzP9XSXjUtSEgi3vUpVDwHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
-        alt="Responsive"
-        class="w-full h-40 object-cover"
-      >
-      <div class="p-6">
-        <h3 class="font-bold text-lg mb-2 text-primary">03</h3>
-        <p class="text-gray-600 text-sm leading-relaxed">
-           gibran
-        </p>
+    <!-- ========== 4. KATALOG SECTION ========== -->
+    <section id="katalog" class="section katalog">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Empat jenis media</span>
+            <h2 class="section-title">Katalog <em>FlipPlay</em></h2>
+          </div>
+          <p class="section-note">
+            Klik kartu untuk melihat gambarnya.
+          </p>
+        </div>
+
+        <!-- 4 Kartu Konten -->
+        <div class="cat-grid">
+
+          <!-- Kartu 1: Anime -->
+          <article class="cat-card" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="cat-media">
+              <img
+                src="https://i.pinimg.com/1200x/37/5d/90/375d904004c991112ab96a6a6404e688.jpg"
+                alt="Gambar Anime"
+                loading="lazy"
+              />
+              <div class="cat-hint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h7" />
+                </svg>
+                Lihat isi
+              </div>
+            </div>
+            <div class="cat-body">
+              
+              <h3 class="cat-title">Anime</h3>
+              <p class="cat-desc">Serial anime populer dan film resolusi tinggi tersedia sub Indo.</p>
+            </div>
+          </article>
+
+          <!-- Kartu 2: Drama -->
+          <article class="cat-card" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="cat-media">
+              <img
+                src="https://i.pinimg.com/736x/76/4d/c1/764dc1d1189cc2b232ae7009089cc31a.jpg"
+                alt="Gambar Drama"
+                loading="lazy"
+              />
+              <div class="cat-hint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h7" />
+                </svg>
+                Lihat isi
+              </div>
+            </div>
+            <div class="cat-body">
+              
+              <h3 class="cat-title">Drama</h3>
+              <p class="cat-desc">Drama Asia favoritmu dari rilisan terbaru hingga judul klasik.</p>
+            </div>
+          </article>
+
+          <!-- Kartu 3: Manga -->
+          <article class="cat-card" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="cat-media">
+              <img
+                src="https://i.pinimg.com/736x/f4/35/a1/f435a18bc5f401f7e4854f5323ce9bbb.jpg"
+                alt="Gambar Manga"
+                loading="lazy"
+              />
+              <div class="cat-hint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h7" />
+                </svg>
+                Lihat isi
+              </div>
+            </div>
+            <div class="cat-body">
+              
+              <h3 class="cat-title">Manga</h3>
+              <p class="cat-desc">Baca per bab dengan nyaman di laptop, tablet, maupun ponsel.</p>
+            </div>
+          </article>
+
+          <!-- Kartu 4: Light Novel -->
+          <article class="cat-card" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="cat-media">
+              <img
+                src="https://i.pinimg.com/736x/01/35/5f/01355fd6492b39e5e650adfa12f09dec.jpg"
+                alt="Gambar Light Novel"
+                loading="lazy"
+              />
+              <div class="cat-hint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h7" />
+                </svg>
+                Lihat isi
+              </div>
+            </div>
+            <div class="cat-body">
+              
+              <h3 class="cat-title">Light Novel</h3>
+              <p class="cat-desc">Baca cerita fantasi dan isekai seru kapan saja dan di mana saja.</p>
+            </div>
+          </article>
+
+        </div>
       </div>
+    </section>
+
+    <!-- ========== 5. FORMULIR KONTAK ========== -->
+    <section id="kontak" class="section contact">
+      <div class="shell contact-inner">
+        <div>
+          <span class="eyebrow">Pendaftaran akun</span>
+          <h2 class="contact-title">Daftar Sekarang</h2>
+          <p class="contact-copy">Lengkapi formulir di bawah ini untuk memulai layanan.</p>
+          <ul class="contact-points">
+            <li>Data anime diambil langsung dari Kitsu Public API.</li>
+            <li>Filter suasana hati: High Energy, Melancholy, Binge Mode.</li>
+            <li>Formulir ini masih demo, belum terhubung ke server.</li>
+          </ul>
+        </div>
+
+        <form id="contactForm" class="form-card" novalidate>
+          <div class="field">
+            <label for="nama">Nama</label>
+            <input
+              id="nama"
+              type="text"
+              placeholder="Masukkan nama Anda"
+              autocomplete="name"
+            />
+            <p id="namaError" class="field-error hidden"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              placeholder="nama@email.com"
+              autocomplete="email"
+            />
+            <p id="emailError" class="field-error hidden"></p>
+          </div>
+
+          <div class="field">
+            <label for="pesan">Pesan</label>
+            <textarea
+              id="pesan"
+              rows="3"
+              placeholder="Tulis pesan Anda..."
+            ></textarea>
+            <p id="pesanError" class="field-error hidden"></p>
+          </div>
+
+          <div id="formMessage" class="form-message hidden"></div>
+
+          <button type="submit" class="btn btn--primary form-submit">
+            Kirim Formulir
+            <svg class="btn-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 6. FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a href="#beranda" class="brand">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span>Flip<em>Play</em></span>
+      </a>
+      <div class="footer-links">
+        <a href="#vibe-grid">Vibe Grid</a>
+        <a href="#katalog">Katalog</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+      <p>&copy; 2026 FlipPlay. Dibuat untuk LARP.</p>
     </div>
-
-  </section>
-
-  <!-- FORM SECTION -->
-  <section class="px-6 py-10">
-    <form class="bg-white p-6 rounded-lg shadow-md max-w-md mx-auto">
-      <h3 class="font-bold text-lg mb-4 text-center text-primary-dark">Contact Us</h3>
-      <input
-        type="text"
-        placeholder="Nama"
-        class="border border-gray-300 p-2 w-full mb-4 rounded focus:outline-none focus:ring-2 focus:ring-primary"
-      >
-      <input
-        type="email"
-        placeholder="Email"
-        class="border border-gray-300 p-2 w-full mb-4 rounded focus:outline-none focus:ring-2 focus:ring-primary"
-      >
-      <button class="bg-primary text-white px-4 py-2 rounded w-full hover:bg-primary-dark transition">
-        Kirim
-      </button>
-    </form>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="bg-gray-800 text-white text-center py-4 mt-10">
-    <p class="text-sm">Copyright 2026</p>
   </footer>
 
+  <!-- ========== 7. DETAIL DIALOG ========== -->
+  <dialog id="detailDialog" class="detail-dialog" aria-labelledby="detailTitle">
+    <button type="button" class="detail-close" id="detailClose" aria-label="Tutup detail">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+
+    <div class="detail-inner">
+      <div class="detail-poster">
+        <img id="detailImage" src="" alt="" />
+      </div>
+
+      <div class="detail-body">
+        <span class="eyebrow" id="detailKicker">Detail anime</span>
+        <h2 class="detail-title" id="detailTitle"></h2>
+        <dl class="detail-meta" id="detailMeta"></dl>
+        <p class="detail-synopsis" id="detailSynopsis"></p>
+        <div class="detail-actions">
+          <a href="#vibe-grid" class="btn btn--primary hidden" id="detailCta">
+            Lihat katalog anime
+            <svg class="btn-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="api.js" defer></script>
+  <script src="main.js" defer></script>
 </body>
 </html>
