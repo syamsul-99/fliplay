@@ -1,8 +1,0 @@
-/* ============================================================
-   FlipPlay — entry stylesheet
-   Plain CSS modules, no utility framework required.
-   ============================================================ */
-
-@import "./css/base.css";
-@import "./css/layout.css";
-@import "./css/components.css";

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#F7F6F2" />
+  <title>Creator Studio - FlipPlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../css/output.css" />
+</head>
+<body class="flex min-h-dvh flex-col bg-paper text-ink font-sans antialiased">
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+
+  <header class="site-header sticky top-0 z-40 border-b border-line bg-paper [&.is-scrolled]:border-line-strong" id="siteHeader">
+    <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 relative" aria-label="Navigasi utama">
+      <a href="index.html" class="brand inline-flex min-h-11 shrink-0 items-center text-xl font-bold tracking-tight text-ink" aria-label="FlipPlay beranda">
+        <span>Flip<span class="text-accent">Play</span></span>
+      </a>
+
+      <button
+        id="menuButton"
+        type="button"
+        class="inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong bg-surface px-3 text-sm font-semibold text-ink hover:bg-surface-muted active:translate-y-px md:hidden"
+        aria-expanded="false"
+        aria-controls="mainMenu"
+      >
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <span>Menu</span>
+      </button>
+
+      <ul
+        id="mainMenu"
+        class="hidden absolute left-4 right-4 top-16 z-50 flex-col gap-1 rounded-lg border border-line-strong bg-surface p-2 shadow-sm md:static md:flex md:flex-row md:items-center md:gap-1 md:border-0 md:bg-transparent md:p-0 md:shadow-none"
+      ></ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="flex-1" tabindex="-1">
+    <div id="studio-guard" class="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6" aria-live="polite">
+      <p class="inline-flex items-center gap-2.5 text-sm font-medium text-muted">
+        <span class="spinner" aria-hidden="true"></span>
+        Memeriksa sesi dan akses creator...
+      </p>
+    </div>
+
+    <div id="studio-content" class="hidden mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">Creator Studio</h1>
+          <p class="mt-1.5 text-sm text-muted sm:text-base">
+            Tambah, ubah, unggah thumbnail, atau hapus konten di katalog FlipPlay.
+          </p>
+        </div>
+        <a
+          href="index.html#koleksi"
+          class="inline-flex min-h-11 items-center justify-center rounded-md border border-line-strong bg-surface px-4 text-sm font-semibold text-ink hover:bg-surface-muted active:translate-y-px"
+        >
+          Lihat Halaman Utama
+        </a>
+      </div>
+
+      <div id="studioBanner" class="status-banner hidden mt-6" role="status" aria-live="polite"></div>
+
+      <div class="mt-6 grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(320px,390px)_minmax(0,1fr)]">
+        <section class="rounded-lg border border-line bg-surface p-5 sm:p-6 lg:sticky lg:top-24" aria-labelledby="formHeading">
+          <div class="flex items-center justify-between gap-2 border-b border-line pb-3">
+            <h2 id="formHeading" class="text-lg font-semibold text-ink">Tambah Media Baru</h2>
+            <button
+              id="cancelEditBtn"
+              type="button"
+              class="hidden min-h-9 rounded-md border border-line-strong bg-surface px-3 text-xs font-semibold text-ink hover:bg-surface-muted"
+            >
+              Batal Edit
+            </button>
+          </div>
+
+          <form id="mediaForm" class="mt-4 grid gap-4" novalidate enctype="multipart/form-data">
+            <input type="hidden" id="editingId" value="" />
+
+            <div class="grid gap-1.5">
+              <label for="title" class="text-sm font-semibold text-ink">Judul Media</label>
+              <input
+                id="title"
+                name="title"
+                type="text"
+                placeholder="Contoh: Vinland Saga"
+                aria-describedby="error-title"
+                class="form-input"
+              />
+              <p id="error-title" class="hidden text-xs font-medium text-danger" role="alert"></p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="grid gap-1.5">
+                <label for="type" class="text-sm font-semibold text-ink">Format</label>
+                <select id="type" name="type" aria-describedby="error-type" class="form-input">
+                  <option value="anime">Anime</option>
+                  <option value="manga">Manga</option>
+                </select>
+                <p id="error-type" class="hidden text-xs font-medium text-danger" role="alert"></p>
+              </div>
+
+              <div class="grid gap-1.5">
+                <label for="rating" class="text-sm font-semibold text-ink">Rating (0-10)</label>
+                <input
+                  id="rating"
+                  name="rating"
+                  type="number"
+                  step="0.1"
+                  min="0"
+                  max="10"
+                  placeholder="8.5"
+                  aria-describedby="error-rating"
+                  class="form-input"
+                />
+                <p id="error-rating" class="hidden text-xs font-medium text-danger" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div class="grid gap-1.5">
+                <label for="units" id="unitsLabel" class="text-sm font-semibold text-ink">Jumlah Episode</label>
+                <input
+                  id="units"
+                  name="units"
+                  type="number"
+                  min="1"
+                  step="1"
+                  placeholder="12"
+                  aria-describedby="error-units"
+                  class="form-input"
+                />
+                <p id="error-units" class="hidden text-xs font-medium text-danger" role="alert"></p>
+              </div>
+
+              <div class="grid gap-1.5">
+                <label for="aura" class="text-sm font-semibold text-ink">Aura</label>
+                <input
+                  id="aura"
+                  name="aura"
+                  type="text"
+                  placeholder="Contoh: Tenang"
+                  aria-describedby="error-aura"
+                  class="form-input"
+                />
+                <p id="error-aura" class="hidden text-xs font-medium text-danger" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="grid gap-1.5">
+              <label for="description" class="text-sm font-semibold text-ink">Deskripsi / Sinopsis (opsional)</label>
+              <textarea
+                id="description"
+                name="description"
+                rows="3"
+                placeholder="Tambahkan ringkasan cerita atau catatan media (opsional)..."
+                aria-describedby="error-description"
+                class="form-input min-h-24 resize-y"
+              ></textarea>
+              <p id="error-description" class="hidden text-xs font-medium text-danger" role="alert"></p>
+            </div>
+
+            <div class="grid gap-1.5">
+              <label for="thumbnail" class="text-sm font-semibold text-ink">Thumbnail / Cover (opsional)</label>
+              <input
+                id="thumbnail"
+                name="thumbnail"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                aria-describedby="hint-thumbnail error-thumbnail"
+                class="block w-full rounded-md border border-line-strong bg-surface p-2 text-sm text-ink file:mr-3 file:rounded file:border-0 file:bg-surface-muted file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-ink hover:border-ink"
+              />
+              <p id="hint-thumbnail" class="text-xs text-muted">Format JPG, PNG, atau WEBP, maks. 10 MB. Saat edit, kosongkan jika tidak ingin mengganti file.</p>
+              <p id="error-thumbnail" class="hidden text-xs font-medium text-danger" role="alert"></p>
+
+              <div id="thumbPreviewWrap" class="hidden mt-2 flex items-center gap-3 rounded-md border border-line bg-paper p-2.5">
+                <img id="thumbPreviewImg" src="" alt="Preview thumbnail" width="56" height="84" class="h-20 w-14 shrink-0 rounded object-cover border border-line bg-surface-muted" />
+                <div class="min-w-0 flex-1">
+                  <p id="thumbPreviewLabel" class="truncate text-xs font-semibold text-ink"></p>
+                  <button
+                    id="clearThumbBtn"
+                    type="button"
+                    class="mt-1.5 text-xs font-semibold text-accent underline underline-offset-2 hover:text-accent-hover"
+                  >
+                    Hapus pilihan file
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <button
+              id="submitMediaBtn"
+              type="submit"
+              class="mt-1 inline-flex min-h-11 w-full items-center justify-center rounded-md border border-accent bg-accent px-5 text-sm font-semibold text-white transition-colors hover:border-accent-hover hover:bg-accent-hover active:translate-y-px"
+            >
+              Simpan Media
+            </button>
+          </form>
+        </section>
+
+        <section class="min-w-0" aria-labelledby="listHeading">
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-surface p-4">
+            <div>
+              <h2 id="listHeading" class="text-lg font-semibold text-ink">Daftar Media FlipPlay</h2>
+              <p id="studioCount" class="text-xs font-medium text-muted" aria-live="polite">Memuat data...</p>
+            </div>
+            <div class="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+              <label for="studioSearch" class="sr-only">Cari media</label>
+              <input
+                id="studioSearch"
+                type="search"
+                placeholder="Cari judul..."
+                autocomplete="off"
+                class="form-input sm:w-52"
+              />
+              <button
+                id="studioRefreshBtn"
+                type="button"
+                class="inline-flex min-h-11 items-center justify-center rounded-md border border-line-strong bg-surface px-4 text-sm font-semibold text-ink hover:bg-surface-muted active:translate-y-px"
+              >
+                Muat Ulang
+              </button>
+            </div>
+          </div>
+
+          <div id="studioLoading" class="mt-4 rounded-lg border border-line bg-surface p-6 text-center" aria-live="polite">
+            <p class="inline-flex items-center gap-2.5 text-sm font-medium text-muted">
+              <span class="spinner" aria-hidden="true"></span>
+              Memuat daftar media dari API...
+            </p>
+          </div>
+
+          <div id="studioError" class="mt-4 hidden rounded-lg border border-danger/50 bg-danger-bg p-6 text-center" role="alert">
+            <p class="text-base font-semibold text-danger">Gagal Memuat Daftar Media</p>
+            <p id="studioErrorMsg" class="mt-1 text-sm text-danger"></p>
+            <button id="studioRetryBtn" type="button" class="mt-4 inline-flex min-h-11 items-center justify-center rounded-md border border-danger bg-surface px-5 text-sm font-semibold text-danger hover:bg-danger hover:text-white active:translate-y-px">
+              Coba Lagi
+            </button>
+          </div>
+
+          <div id="studioEmpty" class="mt-4 hidden rounded-lg border border-line bg-surface p-8 text-center" aria-live="polite">
+            <p class="text-base font-semibold text-ink">Belum ada media</p>
+            <p class="mt-1 text-sm text-muted">Tambahkan konten baru melalui formulir di samping.</p>
+          </div>
+
+          <div id="studioList" class="mt-4 grid gap-3"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-line bg-surface py-5">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 text-sm text-muted sm:px-6">
+      <a href="index.html" class="brand inline-flex min-h-11 items-center text-base font-bold tracking-tight text-ink">
+        <span>Flip<span class="text-accent">Play</span></span>
+      </a>
+      <p>&copy; 2026 FlipPlay.</p>
+    </div>
+  </footer>
+
+  <dialog id="deleteDialog" class="m-auto w-[min(440px,calc(100vw-32px))] rounded-lg border border-line-strong bg-surface p-6 text-ink shadow-lg" aria-labelledby="deleteDialogTitle">
+    <h2 id="deleteDialogTitle" class="text-lg font-bold text-ink">Hapus Media?</h2>
+    <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+      Media <strong id="deleteTargetName" class="font-semibold text-ink"></strong> akan dihapus permanen dari database beserta file thumbnail-nya.
+    </p>
+    <div class="mt-6 flex flex-wrap justify-end gap-2.5">
+      <button id="cancelDeleteBtn" type="button" class="inline-flex min-h-11 items-center justify-center rounded-md border border-line-strong bg-surface px-4 text-sm font-semibold text-ink hover:bg-surface-muted active:translate-y-px">
+        Batal
+      </button>
+      <button id="confirmDeleteBtn" type="button" class="inline-flex min-h-11 items-center justify-center rounded-md border border-danger bg-danger px-4 text-sm font-semibold text-white hover:bg-red-800 active:translate-y-px">
+        Ya, Hapus
+      </button>
+    </div>
+  </dialog>
+
+  <script src="../api/config.js" defer></script>
+  <script src="../api/api.js" defer></script>
+  <script src="../js/studio.js" defer></script>
+</body>
+</html>

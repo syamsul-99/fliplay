@@ -1,4 +1,8 @@
 {
+  "scripts": {
+    "build": "tailwindcss -i ./frontend/css/main.css -o ./frontend/css/output.css",
+    "watch": "tailwindcss -i ./frontend/css/main.css -o ./frontend/css/output.css --watch"
+  },
   "dependencies": {
     "@tailwindcss/cli": "^4.3.3",
     "tailwindcss": "^4.3.3"
